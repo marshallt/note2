@@ -6,13 +6,30 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3A2A54AF2EAE5C260032A554 /* Yams in Frameworks */ = {isa = PBXBuildFile; productRef = 3A2A54AE2EAE5C260032A554 /* Yams */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		3AE8E21B2EAC6A59009D885A /* note2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = note2.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		3A2A54B92EAE676C0032A554 /* Exceptions for "note2" folder in "Compile Sources" phase from "note2" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = 3AE8E2172EAC6A59009D885A /* Sources */;
+			membershipExceptions = (
+				sample_data.yaml,
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		3AE8E21D2EAC6A59009D885A /* note2 */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				3A2A54B92EAE676C0032A554 /* Exceptions for "note2" folder in "Compile Sources" phase from "note2" target */,
+			);
 			path = note2;
 			sourceTree = "<group>";
 		};
@@ -23,6 +40,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3A2A54AF2EAE5C260032A554 /* Yams in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +83,7 @@
 			);
 			name = note2;
 			packageProductDependencies = (
+				3A2A54AE2EAE5C260032A554 /* Yams */,
 			);
 			productName = note2;
 			productReference = 3AE8E21B2EAC6A59009D885A /* note2.app */;
@@ -94,6 +113,9 @@
 			);
 			mainGroup = 3AE8E2122EAC6A59009D885A;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3A2A54AD2EAE5C260032A554 /* XCRemoteSwiftPackageReference "Yams" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3AE8E21C2EAC6A59009D885A /* Products */;
 			projectDirPath = "";
@@ -325,6 +347,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3A2A54AD2EAE5C260032A554 /* XCRemoteSwiftPackageReference "Yams" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/jpsim/Yams.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3A2A54AE2EAE5C260032A554 /* Yams */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3A2A54AD2EAE5C260032A554 /* XCRemoteSwiftPackageReference "Yams" */;
+			productName = Yams;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 3AE8E2132EAC6A59009D885A /* Project object */;
 }

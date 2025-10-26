@@ -1,0 +1,339 @@
+# Knowledge Graph Entity Schema
+# Defines entity types, properties, and relationships
+
+entities:
+  Person:
+    display_name: "Person"
+    description: "An individual person in the knowledge graph"
+    properties:
+      - name: firstName
+        type: string
+        required: true
+        validation:
+          min_length: 1
+          max_length: 50
+        ui:
+          label: "First Name"
+          placeholder: "Enter first name"
+          input_type: text_field
+          section: "Basic Information"
+          order: 1
+      
+      - name: lastName
+        type: string
+        required: true
+        validation:
+          min_length: 1
+          max_length: 50
+        ui:
+          label: "Last Name"
+          placeholder: "Enter last name"
+          input_type: text_field
+          section: "Basic Information"
+          order: 2
+      
+      - name: email
+        type: email
+        required: true
+        ui:
+          label: "Email Address"
+          placeholder: "user@example.com"
+          input_type: text_field
+          section: "Contact Information"
+          order: 10
+      
+      - name: age
+        type: integer
+        required: false
+        validation:
+          min_value: 0
+          max_value: 150
+        ui:
+          label: "Age"
+          placeholder: "Enter age"
+          input_type: number_field
+          section: "Basic Information"
+          order: 3
+      
+      - name: dateOfBirth
+        type: date
+        required: false
+        ui:
+          label: "Date of Birth"
+          input_type: date_picker
+          section: "Basic Information"
+          order: 4
+      
+      - name: bio
+        type: string
+        required: false
+        validation:
+          max_length: 1000
+        ui:
+          label: "Biography"
+          placeholder: "Tell us about yourself..."
+          help_text: "Brief description of the person"
+          input_type: text_editor
+          section: "Additional Details"
+          order: 20
+      
+      - name: isActive
+        type: boolean
+        required: false
+        default_value: "true"
+        ui:
+          label: "Active Status"
+          input_type: toggle
+          section: "Status"
+          order: 30
+      
+      - name: role
+        type: enumeration
+        required: true
+        validation:
+          enum_values: ["Employee", "Manager", "Executive", "Contractor", "Intern"]
+        ui:
+          label: "Role"
+          input_type: picker
+          section: "Professional Information"
+          order: 15
+      
+      - name: website
+        type: url
+        required: false
+        ui:
+          label: "Personal Website"
+          placeholder: "https://example.com"
+          input_type: text_field
+          section: "Contact Information"
+          order: 11
+    
+    relationships:
+      - name: knows
+        type: "knows"
+        target: "Person"
+        cardinality: many_to_many
+        inverse: "knows"
+        required: false
+      
+      - name: worksFor
+        type: "works_for"
+        target: "Organization"
+        cardinality: many_to_one
+        inverse: "employs"
+        required: false
+      
+      - name: manages
+        type: "manages"
+        target: "Person"
+        cardinality: one_to_many
+        inverse: "managedBy"
+        required: false
+
+  Organization:
+    display_name: "Organization"
+    description: "A company or organization"
+    properties:
+      - name: name
+        type: string
+        required: true
+        validation:
+          min_length: 1
+          max_length: 200
+        ui:
+          label: "Organization Name"
+          placeholder: "Enter organization name"
+          input_type: text_field
+          section: "Basic Information"
+          order: 1
+      
+      - name: industry
+        type: enumeration
+        required: true
+        validation:
+          enum_values: ["Technology", "Finance", "Healthcare", "Education", "Manufacturing", "Retail", "Other"]
+        ui:
+          label: "Industry"
+          input_type: picker
+          section: "Basic Information"
+          order: 2
+      
+      - name: foundedDate
+        type: date
+        required: false
+        ui:
+          label: "Founded Date"
+          input_type: date_picker
+          section: "Basic Information"
+          order: 3
+      
+      - name: employeeCount
+        type: integer
+        required: false
+        validation:
+          min_value: 1
+        ui:
+          label: "Employee Count"
+          input_type: number_field
+          section: "Statistics"
+          order: 10
+      
+      - name: revenue
+        type: float
+        required: false
+        validation:
+          min_value: 0
+        ui:
+          label: "Annual Revenue (USD)"
+          placeholder: "Enter revenue"
+          input_type: number_field
+          section: "Statistics"
+          order: 11
+      
+      - name: description
+        type: string
+        required: false
+        validation:
+          max_length: 2000
+        ui:
+          label: "Description"
+          placeholder: "Describe the organization..."
+          input_type: text_editor
+          section: "Additional Details"
+          order: 20
+      
+      - name: website
+        type: url
+        required: false
+        ui:
+          label: "Website"
+          placeholder: "https://company.com"
+          input_type: text_field
+          section: "Contact Information"
+          order: 5
+      
+      - name: isPublic
+        type: boolean
+        required: false
+        default_value: "false"
+        ui:
+          label: "Publicly Traded"
+          input_type: toggle
+          section: "Basic Information"
+          order: 4
+    
+    relationships:
+      - name: employs
+        type: "employs"
+        target: "Person"
+        cardinality: one_to_many
+        inverse: "worksFor"
+        required: false
+      
+      - name: partnersOf
+        type: "partners_with"
+        target: "Organization"
+        cardinality: many_to_many
+        inverse: "partnersOf"
+        required: false
+
+  Project:
+    display_name: "Project"
+    description: "A work project or initiative"
+    properties:
+      - name: title
+        type: string
+        required: true
+        validation:
+          min_length: 1
+          max_length: 200
+        ui:
+          label: "Project Title"
+          placeholder: "Enter project title"
+          input_type: text_field
+          section: "Basic Information"
+          order: 1
+      
+      - name: status
+        type: enumeration
+        required: true
+        validation:
+          enum_values: ["Planning", "In Progress", "On Hold", "Completed", "Cancelled"]
+        ui:
+          label: "Status"
+          input_type: picker
+          section: "Basic Information"
+          order: 2
+      
+      - name: startDate
+        type: date
+        required: true
+        ui:
+          label: "Start Date"
+          input_type: date_picker
+          section: "Timeline"
+          order: 10
+      
+      - name: endDate
+        type: date
+        required: false
+        ui:
+          label: "End Date"
+          input_type: date_picker
+          section: "Timeline"
+          order: 11
+      
+      - name: budget
+        type: float
+        required: false
+        validation:
+          min_value: 0
+        ui:
+          label: "Budget (USD)"
+          placeholder: "Enter budget"
+          input_type: number_field
+          section: "Financial"
+          order: 20
+      
+      - name: priority
+        type: enumeration
+        required: true
+        default_value: "Medium"
+        validation:
+          enum_values: ["Low", "Medium", "High", "Critical"]
+        ui:
+          label: "Priority"
+          input_type: picker
+          section: "Basic Information"
+          order: 3
+      
+      - name: description
+        type: string
+        required: false
+        validation:
+          max_length: 5000
+        ui:
+          label: "Project Description"
+          placeholder: "Describe the project goals and scope..."
+          input_type: text_editor
+          section: "Details"
+          order: 30
+    
+    relationships:
+      - name: ownedBy
+        type: "owned_by"
+        target: "Organization"
+        cardinality: many_to_one
+        required: false
+      
+      - name: assignedTo
+        type: "assigned_to"
+        target: "Person"
+        cardinality: many_to_many
+        required: false
+      
+      - name: managedBy
+        type: "managed_by"
+        target: "Person"
+        cardinality: many_to_one
+        required: false

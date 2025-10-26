@@ -1,0 +1,308 @@
+# Sample Knowledge Graph Data
+# This file contains sample entities that conform to example_schema.yaml
+
+persons:
+  - id: person_001
+    firstName: Sarah
+    lastName: Chen
+    email: sarah.chen@techcorp.com
+    age: 32
+    dateOfBirth: 1992-03-15
+    bio: |
+      Senior Software Engineer with 10+ years of experience in distributed systems.
+      Passionate about knowledge graphs and semantic web technologies.
+    isActive: true
+    role: Manager
+    website: https://sarahchen.dev
+    relationships:
+      knows: [person_002, person_003, person_005]
+      worksFor: org_001
+      manages: [person_003, person_004]
+
+  - id: person_002
+    firstName: Michael
+    lastName: Rodriguez
+    email: michael.r@innovatesoft.com
+    age: 28
+    dateOfBirth: 1996-07-22
+    bio: Product designer focused on creating intuitive user experiences for complex data applications.
+    isActive: true
+    role: Employee
+    website: https://michaelrodriguez.design
+    relationships:
+      knows: [person_001, person_005]
+      worksFor: org_002
+
+  - id: person_003
+    firstName: Emily
+    lastName: Watson
+    email: emily.watson@techcorp.com
+    age: 26
+    dateOfBirth: 1998-11-08
+    bio: Full-stack developer specializing in Swift and modern web technologies.
+    isActive: true
+    role: Employee
+    relationships:
+      knows: [person_001, person_004]
+      worksFor: org_001
+      managedBy: person_001
+
+  - id: person_004
+    firstName: James
+    lastName: Kim
+    email: james.kim@techcorp.com
+    age: 24
+    dateOfBirth: 2000-01-30
+    bio: Junior developer eager to learn and contribute to innovative projects.
+    isActive: true
+    role: Employee
+    relationships:
+      knows: [person_003]
+      worksFor: org_001
+      managedBy: person_001
+
+  - id: person_005
+    firstName: Olivia
+    lastName: Martinez
+    email: olivia@datainsights.io
+    age: 35
+    dateOfBirth: 1989-09-12
+    bio: |
+      Data scientist and AI researcher with expertise in machine learning
+      and natural language processing. Former academic now working in industry.
+    isActive: true
+    role: Executive
+    website: https://oliviamartinez.ai
+    relationships:
+      knows: [person_001, person_002, person_006]
+      worksFor: org_003
+
+  - id: person_006
+    firstName: David
+    lastName: Thompson
+    email: david.thompson@freelance.com
+    age: 41
+    dateOfBirth: 1983-05-18
+    bio: Independent consultant specializing in knowledge management systems and enterprise architecture.
+    isActive: true
+    role: Contractor
+    website: https://davidthompson.consulting
+    relationships:
+      knows: [person_005]
+
+  - id: person_007
+    firstName: Sophia
+    lastName: Patel
+    email: sophia.patel@techcorp.com
+    age: 22
+    dateOfBirth: 2002-12-03
+    bio: Computer science graduate intern working on graph database optimization.
+    isActive: true
+    role: Intern
+    relationships:
+      worksFor: org_001
+
+organizations:
+  - id: org_001
+    name: TechCorp Solutions
+    industry: Technology
+    foundedDate: 2010-03-01
+    employeeCount: 450
+    revenue: 85000000.00
+    description: |
+      Leading provider of enterprise software solutions with a focus on
+      data management and analytics platforms. Known for innovation in
+      knowledge graph technologies.
+    website: https://techcorp-solutions.com
+    isPublic: true
+    relationships:
+      employs: [person_001, person_003, person_004, person_007]
+      partnersOf: [org_002]
+
+  - id: org_002
+    name: InnovateSoft
+    industry: Technology
+    foundedDate: 2015-08-15
+    employeeCount: 120
+    revenue: 18500000.00
+    description: |
+      Boutique software development agency specializing in custom
+      applications for Fortune 500 companies. Strong focus on user
+      experience and design thinking.
+    website: https://innovatesoft.io
+    isPublic: false
+    relationships:
+      employs: [person_002]
+      partnersOf: [org_001, org_003]
+
+  - id: org_003
+    name: DataInsights Corporation
+    industry: Technology
+    foundedDate: 2008-01-20
+    employeeCount: 850
+    revenue: 250000000.00
+    description: |
+      Global leader in data analytics and business intelligence solutions.
+      Provides enterprise-grade platforms for data-driven decision making
+      across multiple industries.
+    website: https://datainsights.io
+    isPublic: true
+    relationships:
+      employs: [person_005]
+      partnersOf: [org_002]
+
+  - id: org_004
+    name: GreenTech Innovations
+    industry: Technology
+    foundedDate: 2018-06-10
+    employeeCount: 65
+    revenue: 8200000.00
+    description: |
+      Sustainability-focused technology startup developing software solutions
+      for environmental monitoring and carbon footprint tracking.
+    website: https://greentech-innovations.com
+    isPublic: false
+
+  - id: org_005
+    name: FinanceFlow Systems
+    industry: Finance
+    foundedDate: 2012-11-05
+    employeeCount: 320
+    revenue: 125000000.00
+    description: |
+      Financial technology company providing payment processing and
+      banking infrastructure solutions for modern fintech applications.
+    website: https://financeflow.com
+    isPublic: true
+
+projects:
+  - id: proj_001
+    title: Knowledge Graph Platform v2.0
+    status: In Progress
+    startDate: 2024-01-15
+    endDate: 2025-06-30
+    budget: 1200000.00
+    priority: High
+    description: |
+      Complete redesign and reimplementation of our core knowledge graph
+      platform with improved performance, scalability, and user experience.
+      Includes new visualization tools and API endpoints.
+    relationships:
+      ownedBy: org_001
+      assignedTo: [person_001, person_003, person_004, person_007]
+      managedBy: person_001
+
+  - id: proj_002
+    title: Customer Portal Redesign
+    status: Planning
+    startDate: 2025-02-01
+    budget: 450000.00
+    priority: Medium
+    description: |
+      Modernize the customer-facing portal with improved navigation,
+      mobile responsiveness, and integration with new backend services.
+    relationships:
+      ownedBy: org_002
+      assignedTo: [person_002]
+      managedBy: person_002
+
+  - id: proj_003
+    title: Data Pipeline Optimization
+    status: Completed
+    startDate: 2024-03-01
+    endDate: 2024-09-15
+    budget: 750000.00
+    priority: Critical
+    description: |
+      Optimize ETL processes and data pipelines to reduce processing time
+      by 60% and improve data quality metrics. Successfully delivered
+      ahead of schedule with significant performance improvements.
+    relationships:
+      ownedBy: org_003
+      assignedTo: [person_005]
+      managedBy: person_005
+
+  - id: proj_004
+    title: Mobile App Development
+    status: In Progress
+    startDate: 2024-10-01
+    endDate: 2025-03-31
+    budget: 320000.00
+    priority: High
+    description: |
+      Native iOS and Android applications for field data collection
+      with offline-first architecture and real-time synchronization.
+    relationships:
+      ownedBy: org_001
+      assignedTo: [person_003, person_004]
+      managedBy: person_001
+
+  - id: proj_005
+    title: Security Audit and Compliance
+    status: On Hold
+    startDate: 2024-08-01
+    budget: 180000.00
+    priority: High
+    description: |
+      Comprehensive security audit and implementation of SOC 2 compliance
+      measures. Currently on hold pending budget approval for Q2.
+    relationships:
+      ownedBy: org_002
+
+  - id: proj_006
+    title: AI-Powered Analytics Dashboard
+    status: Planning
+    startDate: 2025-04-01
+    budget: 890000.00
+    priority: Medium
+    description: |
+      Development of next-generation analytics dashboard with AI-driven
+      insights, predictive analytics, and natural language query interface.
+    relationships:
+      ownedBy: org_003
+      assignedTo: [person_005]
+      managedBy: person_005
+
+  - id: proj_007
+    title: Internal Tools Modernization
+    status: In Progress
+    startDate: 2024-06-15
+    endDate: 2025-01-31
+    budget: 225000.00
+    priority: Low
+    description: |
+      Update and modernize internal development tools, CI/CD pipelines,
+      and developer documentation to improve team productivity.
+    relationships:
+      ownedBy: org_001
+      assignedTo: [person_007]
+
+  - id: proj_008
+    title: Third-Party API Integration
+    status: Completed
+    startDate: 2024-02-01
+    endDate: 2024-07-30
+    budget: 165000.00
+    priority: Medium
+    description: |
+      Integration with major third-party services including Salesforce,
+      Slack, and Microsoft Teams. All integrations tested and deployed
+      successfully.
+    relationships:
+      ownedBy: org_002
+      assignedTo: [person_002]
+      managedBy: person_002
+
+# Metadata about this dataset
+metadata:
+  version: 1.0
+  created: 2025-01-15
+  description: Sample knowledge graph data for testing and development
+  entity_counts:
+    persons: 7
+    organizations: 5
+    projects: 8
+  notes: |
+    This dataset represents a fictional technology company ecosystem with
+    multiple organizations, employees at various levels, and active projects.
+    All names, emails, and details are fictional and for demonstration purposes only.
